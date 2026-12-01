@@ -317,6 +317,10 @@ fn main() -> Result<(), Box<dyn Error>> {
     unsafe {
         std::env::set_var("PROTOC", protobuf_src::protoc())
     };
+    #[cfg(not(feature = "protoc"))]
+    unsafe {
+        std::env::set_var("PROTOC", protoc_bin_vendored::protoc_bin_path()?)
+    };
 
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
 
